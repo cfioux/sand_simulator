@@ -20,9 +20,30 @@
 
 int main()
 {
-	HDC hdc = CreateDC("DISPLAY", NULL, NULL, NULL);
-	if (hdc == NULL)
-		return 1;
+	WNDCLASSA wc 		= {0};
+	wc.lpfnWndProc 		= DefWindowProcA;
+	wc.hInstance 		= GetModuleHandleA(NULL);
+	wc.lpszClassName 	= "SandWindow";
+	RegisterClassA(&wc);
+
+	HWND windowBasic = CreateWindowExA(
+		0, 							// window style 
+		"SandWindow", 				// window class name
+		NULL, 						// windows title
+		0,							// window style again (idk why but oklm)
+		0, 0, 800, 600,				// x y widthg height
+		NULL,						// window parent
+		NULL,						// menu
+		GetModuleHandleA(NULL),		// my program
+		NULL						// data perso
+	);
+	if (windowBasic == NULL)
+		return 0;
 	printf("All is good bb");
-	return 0;
+
+	ShowWindow(windowBasic,	SW_SHOW);
+	MSG msg;
+	while (GetMessageA(&msg, NULL, 0, 0) > 0)
+		DispatchMessageA(&msg);
+	return 1;
 }
