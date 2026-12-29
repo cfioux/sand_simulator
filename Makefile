@@ -15,6 +15,11 @@ $(EXEC): $(OBJS)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJS) $(EXEC).exe
+	rm -f $(OBJS)
 
-.PHONY: all clean
+fclean: clean
+	rm -f $(EXEC).exe
+
+re: fclean all
+
+.PHONY: all clean re fclean

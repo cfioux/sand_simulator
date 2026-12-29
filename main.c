@@ -10,7 +10,7 @@
  *   ▁▂▃▅▇▅▃▂▁▂▃▅▇▅▃▂▁▂▃▅▇▅▃▂▁▂▃▅▇▅▃▂▁▂▃▅▇▅▃▂▁▂▃▅▇▅▃▂▁▂▃▅▇▅▁
  *
  *   ▸ main.c
- *   ▸ 28/12/2026 11:59
+ *   ▸ 30/12/2026 00:26
  *   ▸ https://signalo.me
  *
  */
@@ -44,6 +44,9 @@ int main()
 	ShowWindow(windowBasic,	SW_SHOW);
 	MSG msg;
 	while (GetMessageA(&msg, NULL, 0, 0) > 0)
+	{
+		printf("message : %u\n", msg.message); // debug printf
 		DispatchMessageA(&msg);
+	}
 	return 1;
 }
