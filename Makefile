@@ -2,7 +2,7 @@ CC = gcc
 CFLAGS = -Wall -Wextra -Werror
 LDLIBS = -lgdi32
 
-SRCS = main.c
+SRCS = main.c signalib.c 
 OBJS = $(SRCS:.c=.o)
 EXEC = sand_simulator
 
