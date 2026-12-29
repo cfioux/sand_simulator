@@ -17,13 +17,37 @@
 
 #include "sand.h"
 
+void write_line(char c);
+void write_grid(char c);
+
 int main()
 {
-	sgnlo_putchar('H');
-	sgnlo_putchar('e');
-	sgnlo_putchar('l');
-	sgnlo_putchar('l');
-	sgnlo_putchar('o');
-	sgnlo_putchar('\n');
+	write_grid('X');
 	return 0;
+}
+
+void write_line(char c)
+{
+	int i;
+	i = 0;
+
+	while (i < 10)
+	{
+		sgnlo_putchar(c);
+		sgnlo_putchar(' ');
+		i++;
+	}
+	sgnlo_putchar('\n');
+}
+
+void write_grid(char c)
+{
+	int i;
+	i = 0;
+
+	while (i < 10)
+	{
+		write_line(c);
+		i++;
+	}
 }
