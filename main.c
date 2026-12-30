@@ -26,6 +26,24 @@ int main()
 	return 0;
 }
 
+char stock_tab(char c)
+{
+	char grid[10][10] = {
+		{c, c, c, c, c, c, c, c, c, c},
+		{c, c, c, c, c, c, c, c, c, c},
+		{c, c, c, c, c, c, c, c, c, c},
+		{c, c, c, c, c, c, c, c, c, c},
+		{c, c, c, c, c, c, c, c, c, c},
+		{c, c, c, c, c, c, c, c, c, c},
+		{c, c, c, c, c, c, c, c, c, c},
+		{c, c, c, c, c, c, c, c, c, c},
+		{c, c, c, c, c, c, c, c, c, c},
+		{c, c, c, c, c, c, c, c, c, c},
+	};
+
+	return (grid);
+}
+
 void write_line(char c)
 {
 	int i;
@@ -34,7 +52,6 @@ void write_line(char c)
 	while (i < 10)
 	{
 		sgnlo_putchar(c);
-		sgnlo_putchar(' ');
 		i++;
 	}
 	sgnlo_putchar('\n');
@@ -45,6 +62,7 @@ void write_grid(char c)
 	int i;
 	i = 0;
 
+	sgnlo_putchar('\n');
 	while (i < 10)
 	{
 		write_line(c);
